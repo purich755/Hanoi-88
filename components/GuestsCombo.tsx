@@ -48,7 +48,7 @@ export default function GuestsCombo() {
   const fill = Math.min(1, pick.grams / FULL);
 
   return (
-    <section className={`${s.sec} cv`} aria-labelledby="guests-title" id="kompaniya">
+    <section className={s.sec} aria-labelledby="guests-title" id="kompaniya">
       <div className={`wrap ${s.grid}`}>
         <div className={s.photo}>
           <Pic k="party" sizes="(max-width: 767px) 100vw, 40vw" alt="Длинный стол, накрытый на праздник: белые цветы и шары" />
@@ -114,8 +114,8 @@ export default function GuestsCombo() {
           <p className={s.vip}>VIP-зал и банкеты на компанию до 150 человек. Позвоните, расскажем, как всё устроить.</p>
           {/* TODO: подтвердить у владельца. Если можно, вернуть строку: «Свой торт и фрукты можно принести». */}
           <div className={s.actions}>
-            <a className="btn" href={facts.phoneHref}><IconPhone /> Позвонить</a>
-            <a className="btn btn--line" href={facts.whatsapp} target="_blank" rel="noopener"><IconChat /> Написать в WhatsApp</a>
+            <a className="btn btn--rice" href={facts.phoneHref}><IconPhone /> Позвонить</a>
+            <a className="btn btn--rice-line" href={facts.whatsapp} target="_blank" rel="noopener"><IconChat /> Написать в WhatsApp</a>
           </div>
         </div>
       </div>

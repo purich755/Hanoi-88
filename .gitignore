@@ -6,3 +6,4 @@ raw/
 next-env.d.ts
 .shot-profile/
 .shots/
+public/proto/

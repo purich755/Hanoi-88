@@ -5,6 +5,7 @@ import Pic from './Pic';
 import type { PhotoKey } from '@/lib/photos';
 import { loadAnim, lockScroll, reducedMotion } from '@/lib/anim';
 import { IconArrow, IconClose } from './Icons';
+import Lanterns from './Lanterns';
 import s from './HallsAccordion.module.css';
 
 // Пять углов кафе, буквы складываются в «ХАНОЙ». Фото — фильтр «Внутри» в галерее Яндекс Карт.
@@ -59,9 +60,16 @@ export default function HallsAccordion() {
   };
 
   return (
-    <section className={`${s.sec} cv`} aria-labelledby="halls-title" id="zaly">
-      <div className="wrap">
-        <h2 id="halls-title" className="h2">Пять углов одного кафе</h2>
+    <section className={s.sec} aria-labelledby="halls-title" id="zaly">
+      <div className={s.sky}>
+        <Lanterns className={s.lanterns} />
+        <div className={`wrap ${s.head}`}>
+          <h2 id="halls-title" className="h2">Ханой ночью на&nbsp;Карла Маркса</h2>
+          <p className={s.sub}>
+            Фонари, неон «Phở Bò» над баром, аквариум с&nbsp;золотыми рыбками и&nbsp;панно с&nbsp;вечерним озером. Пять углов одного кафе:
+            наведите на&nbsp;букву, нажмите, чтобы листать фото.
+          </p>
+        </div>
       </div>
       <div className={`wrap ${s.wrapList}`}>
         <ul className={s.list} ref={list}>

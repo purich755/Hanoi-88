@@ -1,4 +1,4 @@
-.sec { padding: clamp(80px, 11vw, 150px) 0 0; }
+.sec { position: relative; z-index: 3; background: var(--rice); padding: clamp(80px, 12svh, 150px) 0 0; }
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -68,18 +68,33 @@
 .facadePic { aspect-ratio: 3 / 2; border-radius: var(--r-photo); overflow: hidden; }
 .facade figcaption { margin-top: 10px; font-size: 15px; color: var(--ink-soft); }
 
+/* подвал — полоса ночи во всю ширину, с большим «Ханой 88» */
 .foot {
-  margin-top: clamp(64px, 8vw, 110px);
-  padding-top: 22px;
+  margin-top: clamp(64px, 9svh, 120px);
+  padding-top: clamp(48px, 7svh, 80px);
   padding-bottom: 32px;
-  border-top: 1px solid var(--line);
+  background: var(--night);
+  color: var(--on-night-soft);
+  box-shadow: 0 0 0 100vmax var(--night);
+  clip-path: inset(0 -100vmax);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: end;
   gap: 8px 24px;
-  font-size: 14px;
-  color: var(--ink-soft);
+  font-size: 15px;
 }
+.big {
+  flex: 1 0 100%;
+  font-family: var(--display);
+  color: var(--on-night);
+  font-size: min(17vw, 260px);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin-bottom: 18px;
+}
+.big b { font-weight: 400; color: var(--turmeric); }
 
 @media (max-width: 1023px) {
   .info, .side { grid-column: 1 / -1; }

@@ -32,6 +32,8 @@ export function loadAnim(): Promise<Mods> {
         import('gsap/Flip'),
       ]);
       gsap.registerPlugin(ScrollTrigger, Flip);
+      // для проверки сцен из консоли (в фоновой вкладке rAF душится — двигаем ticker руками)
+      Object.assign(window as object, { __gsap: gsap, __st: ScrollTrigger });
       if (!reducedMotion()) {
         const { default: Lenis } = await import('lenis');
         lenis = new Lenis({ lerp: 0.1, smoothWheel: true });

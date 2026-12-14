@@ -24,7 +24,7 @@ export default function OpenStatus({ className }: { className?: string }) {
     ? soon ? `Открыто, но до закрытия меньше часа` : 'Сейчас открыто, заходите'
     : `Сейчас закрыто, откроемся в ${facts.open}:00`;
   return (
-    <span className={className} style={{ color: open ? 'var(--herb)' : 'var(--lacquer-deep)', fontWeight: 700 }}>
+    <span className={className} style={{ color: open ? 'var(--st-open, var(--herb))' : 'var(--st-closed, var(--lacquer-deep))', fontWeight: 700 }}>
       {text}
     </span>
   );

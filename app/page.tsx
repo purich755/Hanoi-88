@@ -1,24 +1,21 @@
 import Hero from '@/components/Hero';
-import ExplodedBowl from '@/components/ExplodedBowl';
-import WeightScale from '@/components/WeightScale';
-import MenuTabs from '@/components/MenuTabs';
-import Sauces from '@/components/Sauces';
-import DrinksRail from '@/components/DrinksRail';
+import Layers from '@/components/Layers';
+import MenuNight from '@/components/MenuNight';
+import DrinksOrbit from '@/components/DrinksOrbit';
 import HallsAccordion from '@/components/HallsAccordion';
 import GuestsCombo from '@/components/GuestsCombo';
 import Contacts from '@/components/Contacts';
 import Boot from '@/components/Boot';
 
-// Одна миска фо, которую едят сверху вниз: пар, что внутри, вес, соусы, напиток, зал, компания, дорога.
+// Вечер в Ханое посреди Уфы: миска с паром → что в ней → меню на ночном лаке → напитки на кольце →
+// залы под фонарями → компания → дорога. Фоны чередуются: лак, бумага, ночь, куркума, ночь, лак, бумага.
 export default function Page() {
   return (
     <main id="top">
       <Hero />
-      <ExplodedBowl />
-      <WeightScale />
-      <MenuTabs />
-      <Sauces />
-      <DrinksRail />
+      <Layers />
+      <MenuNight />
+      <DrinksOrbit />
       <HallsAccordion />
       <GuestsCombo />
       <Contacts />

@@ -1,0 +1,110 @@
+/* Лист рисовой бумаги: наезжает на первый экран, поэтому со скруглённым верхом и тенью цвета ночи */
+.sec {
+  position: relative;
+  z-index: 3;
+  background: var(--rice);
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -26px 60px -18px color-mix(in oklab, var(--night) 70%, transparent);
+  min-height: 100svh;
+  padding: clamp(56px, 9svh, 110px) 0 clamp(40px, 6svh, 80px);
+  display: flex;
+  align-items: center;
+}
+:global(html.hero-pinned) .sec { margin-top: 80svh; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.text { display: grid; gap: 22px; align-content: center; max-width: 470px; }
+.lead { font-size: 18px; color: var(--ink-soft); max-width: 40ch; }
+.q { margin: 6px 0 0; }
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1;
+}
+.price span:nth-child(2) { font-family: var(--sans); font-size: 17px; font-weight: 700; color: var(--broth-ink); }
+.price b { font-weight: 400; color: var(--lacquer); margin-left: auto; }
+
+.stage {
+  position: relative;
+  width: min(100%, 74svh);
+  aspect-ratio: 1;
+  justify-self: center;
+  perspective: 1500px;
+}
+.stack {
+  position: absolute;
+  inset: 6%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+}
+/* наклон — на .stack, вращение в плоскости — на .spin: так слои поднимаются строго вверх по экрану */
+.spin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.pl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+/* лёгкая тень под каждым поднятым слоем — тёплая, от бульона, а не серая */
+.pl + .pl { filter: drop-shadow(0 10px 12px color-mix(in oklab, var(--broth) 35%, transparent)); }
+
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  opacity: 0;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+.lab b { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.05; }
+.lab span { font-size: 15px; color: var(--broth-ink); font-weight: 600; }
+.line {
+  position: absolute;
+  right: 100%;
+  top: 0.7em;
+  height: 1.5px;
+  width: var(--lw, 0px);
+  background: var(--ink);
+  transform-origin: 100% 50%;
+}
+.line::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -3.25px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lacquer);
+}
+
+@media (max-width: 860px) {
+  .sec { padding-top: 64px; align-items: center; }
+  .grid { grid-template-columns: 1fr; gap: 8px; }
+  .text { gap: 14px; }
+  .lead { font-size: 16px; }
+  .q { display: none; }
+  .price { order: 3; font-size: 24px; }
+  .stage { width: 100%; aspect-ratio: 1 / 1.12; }
+  /* на телефоне миска слева, подписи справа колонкой — чтобы текст не ложился на слои */
+  .stack { inset: auto; left: -8%; top: 26%; width: 72%; height: auto; aspect-ratio: 1; }
+  .lab b { font-size: 17px; }
+  .lab span { display: none; }
+}

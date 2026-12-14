@@ -6,7 +6,7 @@ import s from './Contacts.module.css';
 
 export default function Contacts() {
   return (
-    <section className={`${s.sec} cv`} id="doroga" aria-labelledby="road-title">
+    <section className={s.sec} id="doroga" aria-labelledby="road-title">
       <div className={`wrap ${s.grid}`}>
         <div className={s.info}>
           <h2 id="road-title" className="h2">Карла Маркса, 30. <br />Ждём к&nbsp;обеду</h2>
@@ -53,6 +53,7 @@ export default function Contacts() {
         </div>
       </div>
       <footer className={`wrap ${s.foot}`}>
+        <p className={s.big} aria-hidden="true">Ханой <b>88</b></p>
         <span>Ханой 88, кафе вьетнамской кухни в Уфе. С ноября 2024.</span>
         <span>Цены и меню по данным Яндекс Карт.</span>
       </footer>
