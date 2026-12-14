@@ -136,3 +136,5 @@ body:not(.late) em, body:not(.late) [data-italic] { font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
 }
+
+.nw { white-space: nowrap; }

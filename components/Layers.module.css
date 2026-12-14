@@ -6,7 +6,7 @@
   border-radius: 32px 32px 0 0;
   box-shadow: 0 -26px 60px -18px color-mix(in oklab, var(--night) 70%, transparent);
   min-height: 100svh;
-  padding: clamp(56px, 9svh, 110px) 0 clamp(40px, 6svh, 80px);
+  padding: clamp(56px, 8svh, 100px) 0 clamp(40px, 6svh, 80px);
   display: flex;
   align-items: center;
 }
@@ -14,97 +14,152 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-columns: minmax(300px, 0.8fr) 1.2fr;
+  gap: clamp(24px, 4vw, 72px);
   align-items: center;
 }
-.text { display: grid; gap: 22px; align-content: center; max-width: 470px; }
+.text { display: grid; gap: 20px; align-content: center; max-width: 470px; }
 .lead { font-size: 18px; color: var(--ink-soft); max-width: 40ch; }
-.q { margin: 6px 0 0; }
+
+.steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
+.step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 8px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  transition: opacity 0.35s;
+}
+.step:last-child { border-bottom: 1px solid var(--line); }
+.n { font-size: 14px; font-weight: 800; color: var(--broth-ink); }
+.step b { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.1; transition: color 0.35s; }
+.note { grid-column: 2; font-size: 15px; color: var(--ink-soft); }
+/* пока идёт сцена, неактивные пункты притушены, активный — лаком */
+.sec[data-active] .step { opacity: 0.38; }
+.sec[data-active] .step[data-on] { opacity: 1; }
+.step[data-on] b { color: var(--lacquer); }
+
 .price {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 6px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
   font-family: var(--display);
   font-size: clamp(26px, 2.4vw, 36px);
   line-height: 1;
 }
 .price span:nth-child(2) { font-family: var(--sans); font-size: 17px; font-weight: 700; color: var(--broth-ink); }
 .price b { font-weight: 400; color: var(--lacquer); margin-left: auto; }
+.q :global(.quote) { font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.5rem); }
 
 .stage {
   position: relative;
-  width: min(100%, 74svh);
+  width: min(100%, 78svh);
   aspect-ratio: 1;
   justify-self: center;
-  perspective: 1500px;
 }
-.stack {
+/* тёплая тень под миской — от бульона, не серая */
+.stage::before {
+  content: '';
   position: absolute;
-  inset: 6%;
-  transform-style: preserve-3d;
-  transform-origin: 50% 50%;
+  inset: 8% 6% 2% 10%;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--broth) 45%, transparent);
+  filter: blur(40px);
+  transform: translateY(5%);
 }
-/* наклон — на .stack, вращение в плоскости — на .spin: так слои поднимаются строго вверх по экрану */
-.spin { position: absolute; inset: 0; transform-style: preserve-3d; }
-.pl {
+.spin {
+  --sx: 0.5;
+  --sy: 0.5;
+  --sr: 0.5;
+  --dim: 0;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
+  container-type: size;
+  will-change: transform;
 }
-/* лёгкая тень под каждым поднятым слоем — тёплая, от бульона, а не серая */
-.pl + .pl { filter: drop-shadow(0 10px 12px color-mix(in oklab, var(--broth) 35%, transparent)); }
-
-.labels { position: absolute; inset: 0; pointer-events: none; }
-.lab {
+.bowl { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* затемнение с круглым «окном»: живёт внутри вращающегося слоя, поэтому окно едет вместе с миской */
+.dim {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(39.5% at 50% 50%); /* только суп: белый обод миски остаётся светлым */
+  background: radial-gradient(
+    circle at calc(var(--sx) * 100%) calc(var(--sy) * 100%),
+    transparent calc(var(--sr) * 100cqw),
+    color-mix(in oklab, var(--night) 58%, transparent) calc(var(--sr) * 100cqw + 5cqw)
+  );
+  opacity: var(--dim);
+  pointer-events: none;
+}
+/* лупа ×1.6: фон-картинка сдвинута так, что точка (sx, sy) кадра оказывается в центре круга */
+.lens {
+  --z: 1.6;
+  position: absolute;
+  left: calc(var(--sx) * 100%);
+  top: calc(var(--sy) * 100%);
+  width: calc(var(--sr) * 200cqw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--z) * 100cqw);
+  background-position:
+    calc(var(--sr) * 100cqw - var(--sx) * var(--z) * 100cqw)
+    calc(var(--sr) * 100cqw - var(--sy) * var(--z) * 100cqw);
+  opacity: var(--dim);
+  box-shadow: 0 18px 40px -12px color-mix(in oklab, var(--night) 80%, transparent);
+  pointer-events: none;
+}
+.ring {
+  position: absolute;
+  left: calc(var(--sx) * 100%);
+  top: calc(var(--sy) * 100%);
+  width: calc(var(--sr) * 200cqw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 3px solid var(--rice);
+  box-shadow: 0 0 0 8px color-mix(in oklab, var(--rice) 20%, transparent);
+  opacity: var(--dim);
+  pointer-events: none;
+}
+.tag {
   position: absolute;
   left: 0;
   top: 0;
   display: grid;
-  gap: 2px;
-  padding-left: 12px;
-  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.tag span {
+  grid-area: 1 / 1;
+  padding: 9px 16px 10px;
+  border-radius: 999px;
+  background: var(--rice);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1;
   white-space: nowrap;
-  will-change: transform, opacity;
+  box-shadow: 0 12px 26px -12px color-mix(in oklab, var(--night) 70%, transparent);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s, transform 0.4s var(--ease-out);
 }
-.lab b { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.05; }
-.lab span { font-size: 15px; color: var(--broth-ink); font-weight: 600; }
-.line {
-  position: absolute;
-  right: 100%;
-  top: 0.7em;
-  height: 1.5px;
-  width: var(--lw, 0px);
-  background: var(--ink);
-  transform-origin: 100% 50%;
-}
-.line::before {
-  content: '';
-  position: absolute;
-  left: -4px;
-  top: -3.25px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lacquer);
-}
+.tag span[data-on] { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
-  .sec { padding-top: 64px; align-items: center; }
-  .grid { grid-template-columns: 1fr; gap: 8px; }
-  .text { gap: 14px; }
-  .lead { font-size: 16px; }
-  .q { display: none; }
-  .price { order: 3; font-size: 24px; }
-  .stage { width: 100%; aspect-ratio: 1 / 1.12; }
-  /* на телефоне миска слева, подписи справа колонкой — чтобы текст не ложился на слои */
-  .stack { inset: auto; left: -8%; top: 26%; width: 72%; height: auto; aspect-ratio: 1; }
-  .lab b { font-size: 17px; }
-  .lab span { display: none; }
+  .sec { padding-top: 56px; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .text { display: contents; }
+  .text > h2 { order: 1; }
+  .lead { order: 2; font-size: 16px; }
+  .stage { order: 3; width: 100%; }
+  .steps { order: 4; margin: 0; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .step { padding: 8px 0; grid-template-columns: 30px 1fr; }
+  .step:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .step b { font-size: 18px; }
+  .note, .q, .price { display: none; }
+  .tag span { font-size: 16px; padding: 7px 12px 8px; }
 }
