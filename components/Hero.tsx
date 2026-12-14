@@ -1,6 +1,7 @@
 import OpenStatus from './OpenStatus';
 import HeroGL from './HeroGL';
-import { IconChat, IconPhone, IconRoute, LanternMark } from './Icons';
+import { IconChat, IconPhone, IconRoute } from './Icons';
+import { LogoMark } from './Logo';
 import { facts } from '@/lib/facts';
 import { asset } from '@/lib/base';
 import s from './Hero.module.css';
@@ -16,7 +17,7 @@ export default function Hero() {
       <div className={s.card} data-hero-card>
         <header className={s.top} data-hero-top>
           <a href="#top" className={s.brand} aria-label="Ханой 88, наверх">
-            <LanternMark className={s.mark} />
+            <LogoMark className={s.mark} />
             <span className={s.brandText}>Кафе вьетнамской кухни</span>
           </a>
           <a className={s.pill} href={facts.phoneHref}>

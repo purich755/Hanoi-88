@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Yeseva_One, Nunito_Sans } from 'next/font/google';
+import { Yeseva_One, Nunito_Sans, Days_One } from 'next/font/google';
 import './globals.css';
 import { asset } from '@/lib/base';
 
 const yeseva = Yeseva_One({ subsets: ['cyrillic', 'latin', 'vietnamese'], weight: '400', variable: '--f-yeseva', display: 'swap', preload: false });
+// Days One — плотный округлый гротеск, как на листовке бизнес-ланча; только для секции ланча
+const days = Days_One({ subsets: ['cyrillic', 'latin'], weight: '400', variable: '--f-days', display: 'swap', preload: false });
 const nunito = Nunito_Sans({
   subsets: ['cyrillic', 'latin', 'vietnamese'],
-  weight: ['400', '600', '700', '800'],
+  weight: ['200', '300', '400', '600', '700', '800'],
   style: ['normal', 'italic'],
   variable: '--f-nunito',
   display: 'swap',
@@ -38,7 +40,7 @@ export const viewport: Viewport = { themeColor: '#b8261c', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
-      <body className={`${yeseva.variable} ${nunito.variable}`}>{children}</body>
+      <body className={`${yeseva.variable} ${nunito.variable} ${days.variable}`}>{children}</body>
     </html>
   );
 }

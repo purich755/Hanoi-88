@@ -2,6 +2,7 @@ import Pic from './Pic';
 import { IconBowl, IconChat, IconPhone, IconPlane, IconRoute } from './Icons';
 import { facts, amenities } from '@/lib/facts';
 import { asset } from '@/lib/base';
+import { Logo } from './Logo';
 import s from './Contacts.module.css';
 
 export default function Contacts() {
@@ -53,9 +54,9 @@ export default function Contacts() {
         </div>
       </div>
       <footer className={`wrap ${s.foot}`}>
-        <p className={s.big} aria-hidden="true">Ханой <b>88</b></p>
+        <Logo className={s.big} title="Ханой 88" />
         <span>Ханой 88, кафе вьетнамской кухни в Уфе. С ноября 2024.</span>
-        <span>Цены и меню по данным Яндекс Карт.</span>
+        <span>Основное меню и цены по Яндекс Картам, бизнес-ланч и банкет по печатным меню кафе.</span>
       </footer>
     </section>
   );

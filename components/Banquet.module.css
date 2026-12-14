@@ -1,0 +1,255 @@
+/* Банкет: стилистика банкетной книги кафе. Графит #373435 (обложка PDF), золото логотипа #b5885a,
+   светло-серые плашки цен до края листа, тонкие заглавные. Углы прямые — в отличие от ланча. */
+.sec {
+  --graphite: #373435;
+  --graphite-deep: #242122;
+  --gold: #b5885a;
+  --gold-text: #d4ab7c; /* мелкое золото на графите: контраст 5.8 */
+  --bar: #d9d9d9;
+  --bar-ink: #3a3637;
+  --page-pad: clamp(24px, 4vw, 72px);
+  position: relative;
+  background: var(--graphite);
+  color: #f2efe9;
+}
+
+/* ── обложка ── */
+.cover {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(92svh, 900px);
+  padding: 120px 0 clamp(56px, 7vw, 96px);
+  overflow: hidden;
+  background: #0b0909;
+}
+.coverPic { position: absolute; inset: 0; }
+.coverPic img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(11 9 9 / 0.2) 0%, rgb(11 9 9 / 0.35) 45%, var(--graphite) 100%);
+}
+.coverIn { position: relative; z-index: 1; }
+.logo { width: clamp(200px, 22vw, 320px); color: var(--gold); }
+.title {
+  margin-top: clamp(24px, 3vw, 40px);
+  font-family: var(--sans);
+  font-weight: 200;
+  font-size: clamp(2.3rem, 0.8rem + 5.6vw, 7rem);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lead { max-width: 46ch; margin-top: 22px; font-size: 18px; font-weight: 300; color: #d9d3cb; }
+
+/* ── книга ── */
+.book { position: relative; overflow: hidden; background: var(--graphite-deep); }
+.room { position: absolute; inset: 0; pointer-events: none; }
+.room img { width: 100%; height: 100%; object-fit: cover; opacity: 0.42; filter: grayscale(1) contrast(1.05); }
+.room::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgb(36 33 34 / 0.2), rgb(36 33 34 / 0.85) 75%);
+}
+.track { position: relative; }
+.page { position: relative; padding: 48px 0; }
+.dish {
+  position: relative;
+  display: grid;
+  align-items: center;
+  column-gap: 32px;
+  margin-bottom: 48px;
+}
+.left { grid-template-columns: 1.3fr 1fr; grid-template-areas: 'img text' 'img bar'; }
+.right { grid-template-columns: 1fr 1.3fr; grid-template-areas: 'text img' 'bar img'; }
+.dishImg {
+  grid-area: img;
+  width: 100%;
+  height: auto;
+  max-height: 36svh;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 34px rgb(0 0 0 / 0.55));
+  will-change: transform;
+}
+.text { grid-area: text; align-self: end; }
+.left .text { text-align: right; }
+.name { font-family: var(--sans); font-weight: 300; font-size: clamp(1.6rem, 0.9rem + 1.5vw, 2.7rem); line-height: 1.08; }
+.desc { margin-top: 10px; font-weight: 300; font-size: 16px; line-height: 1.4; color: #ddd6cd; text-wrap: balance; }
+.bar {
+  grid-area: bar;
+  align-self: start;
+  margin-top: 18px;
+  padding: 4px 28px 6px;
+  background: var(--bar);
+  color: var(--bar-ink);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 1rem + 1vw, 2.2rem);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.left .bar { margin-right: calc(var(--page-pad) * -1); text-align: right; }
+.right .bar { margin-left: calc(var(--page-pad) * -1); }
+.count { display: none; }
+
+@media (min-width: 1024px) {
+  .book { height: 100svh; }
+  .track { display: flex; height: 100%; width: max-content; }
+  .page {
+    --page-pad: clamp(56px, 7vw, 120px);
+    flex: none;
+    width: 100vw;
+    height: 100%;
+    padding: 9svh var(--page-pad);
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 3svh;
+    overflow: clip; /* как лист книги: блюда и плашки обрезаются краем страницы */
+  }
+  /* граница листа: тонкая золотая линия, как обрез страницы */
+  .page + .page { box-shadow: inset 1px 0 0 rgb(181 136 90 / 0.4); }
+  .dish { column-gap: 40px; }
+  .dish { margin: 0; }
+  .count {
+    display: block;
+    position: absolute;
+    right: var(--page-pad);
+    bottom: 28px;
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    color: var(--gold-text);
+  }
+}
+
+@media (max-width: 1023px) {
+  /* фото зала «прилипает» на весь экран, страницы идут поверх */
+  .room { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; inset: auto; }
+  .page { padding-inline: var(--pad); }
+  .left, .right { grid-template-columns: 1fr; grid-template-areas: 'img' 'text' 'bar'; }
+  .dishImg { max-height: none; width: 112%; max-width: none; }
+  .left .dishImg { margin-left: -16%; }
+  .right .dishImg { margin-left: 4%; }
+  .left .text, .left .bar { text-align: right; }
+  .left .bar { margin-right: calc(var(--pad) * -1); margin-left: 22%; }
+  .right .bar { margin-left: calc(var(--pad) * -1); margin-right: 22%; }
+  .text { margin-top: 8px; }
+}
+
+/* ── готовый стол ── */
+.six {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-block: clamp(80px, 9vw, 140px) clamp(48px, 5vw, 80px);
+}
+.sixPhoto { margin: 0; }
+.sixPhoto img { width: 100%; height: auto; aspect-ratio: 873 / 655; object-fit: cover; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7); }
+.kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-text); }
+.sixTitle { margin-top: 14px; font-family: var(--sans); font-weight: 200; font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); line-height: 1.05; }
+.sixNote { margin-top: 16px; font-weight: 300; color: #ddd6cd; max-width: 40ch; }
+.sixList { margin: 22px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; font-weight: 300; font-size: 17px; }
+.sixList li { padding: 6px 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); break-inside: avoid; }
+.sixBar {
+  /* как на странице 8 банкетной книги: плашка до правого края листа, цена справа */
+  margin: 30px calc(-1 * (var(--pad) + max(0px, (100vw - var(--max) - var(--pad) * 2) / 2))) 0 0;
+  padding-right: calc(var(--pad) + max(0px, (100vw - var(--max) - var(--pad) * 2) / 2));
+  text-align: right;
+}
+.per { margin-top: 10px; font-weight: 300; color: #ddd6cd; }
+
+/* ── калькулятор ── */
+.calc { padding-block: clamp(40px, 5vw, 72px) clamp(90px, 10vw, 150px); }
+.calcHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; }
+.calcTitle { font-family: var(--sans); font-weight: 200; font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); letter-spacing: 0.04em; }
+.calcLead { max-width: 52ch; font-weight: 300; color: #ddd6cd; }
+.calcGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: 36px; align-items: start; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  transition: background-color 0.25s;
+}
+.row[data-on] { background: linear-gradient(90deg, rgb(181 136 90 / 0.14), transparent 70%); }
+.thumb { width: 64px; height: 48px; display: grid; place-items: center; }
+.thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.rowText { display: grid; }
+.rowName { font-size: 17px; font-weight: 600; line-height: 1.25; }
+.row[data-on] .rowName { color: var(--gold-text); }
+.rowAmount { font-size: 14px; font-weight: 300; color: #c9c2b9; }
+.rowPrice { font-size: 16px; font-weight: 300; white-space: nowrap; }
+.step { display: inline-flex; align-items: center; gap: 4px; }
+.step button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--gold) 80%, var(--graphite));
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.step button:hover:not(:disabled) { background: var(--gold); color: var(--graphite-deep); }
+.step button:disabled { opacity: 0.35; cursor: default; }
+.step output { min-width: 2.2ch; text-align: center; font-size: 18px; font-weight: 600; }
+
+.sum {
+  position: sticky;
+  top: 24px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--graphite-deep);
+  border-top: 3px solid var(--gold);
+}
+.guests { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+.sumLabel { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-text); }
+.total { margin-top: 6px; font-weight: 200; font-size: clamp(2.8rem, 2rem + 2.4vw, 4.2rem); line-height: 1.05; }
+.sumPer { margin-top: 6px; font-weight: 300; color: #ddd6cd; }
+.sumCount { margin-top: 2px; font-size: 14px; color: #a9a199; }
+.sumActions { display: grid; gap: 10px; margin-top: 24px; }
+.sumActions .btn { width: 100%; }
+.btnGold { --bg: var(--gold); --fg: var(--graphite-deep); white-space: normal; text-align: center; }
+.btnGold:hover { --bg: #c99b6a; }
+.btnLine { background: transparent; color: #f2efe9; border-color: rgb(242 239 233 / 0.45); }
+.btnLine:hover { background: #f2efe9; color: var(--graphite-deep); border-color: #f2efe9; }
+.mini { display: none; }
+.sumFine { margin-top: 16px; font-size: 14px; line-height: 1.45; color: #b3aba2; }
+
+@media (max-width: 900px) {
+  .six { grid-template-columns: 1fr; }
+  .calcGrid { grid-template-columns: 1fr; }
+  .sum { position: static; }
+  .mini {
+    position: sticky;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    background: var(--gold);
+    color: var(--graphite-deep);
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.7);
+  }
+  .mini b { font-weight: 800; }
+  .miniGo { font-weight: 800; white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .row { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .thumb { width: 52px; height: 40px; grid-row: span 2; }
+  .rowPrice { grid-column: 2; grid-row: 2; font-size: 15px; }
+  .step { grid-column: 3; grid-row: 1 / span 2; }
+  .step button { width: 36px; height: 36px; }
+  .sixList { columns: 1; }
+}

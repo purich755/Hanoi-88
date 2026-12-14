@@ -52,17 +52,3 @@ export const IconBowl = ({ className }: P) => (
 );
 
 /* Знак: красный фонарь-круг с «88» из колец (без шрифта, чтобы не зависеть от загрузки) */
-export const LanternMark = ({ className }: P) => (
-  <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-    <rect x="20" y="1" width="8" height="5" rx="1.5" fill="#7e1912" />
-    <ellipse cx="24" cy="26" rx="21" ry="19.5" fill="#b8261c" />
-    <path d="M10 13c3 7 3 19 0 26M38 13c-3 7-3 19 0 26M24 7v38" stroke="#7e1912" strokeWidth="1.4" fill="none" opacity=".55" />
-    <g fill="none" stroke="#f4ebdd" strokeWidth="2.6">
-      <circle cx="17.5" cy="21" r="3.6" />
-      <circle cx="17.5" cy="30.6" r="4.4" />
-      <circle cx="30.5" cy="21" r="3.6" />
-      <circle cx="30.5" cy="30.6" r="4.4" />
-    </g>
-    <rect x="20" y="44" width="8" height="3" rx="1.2" fill="#d9a032" />
-  </svg>
-);
