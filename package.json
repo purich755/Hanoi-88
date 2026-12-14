@@ -1,0 +1,27 @@
+{
+  "name": "hanoi-88",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 8880",
+    "build": "next build",
+    "start": "node tools/serve.mjs 8881",
+    "photos": "node tools/build-photos.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.11",
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "playwright-core": "^1.55.0",
+    "sharp": "^0.34.4",
+    "typescript": "~5.9"
+  }
+}
